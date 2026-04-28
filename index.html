@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heman Shrestha | IT Helpdesk Support & Cloud Technologies</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #0ea5e9; --primary-dark: #0284c7; --secondary: #22c55e; --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        a { color: var(--primary); text-decoration: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(14, 165, 233, 0.1); z-index: 1000; padding: 18px 0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--muted); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        @media(max-width: 768px) { .nav-links { display: none; } }
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 80px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: radial-gradient(ellipse, rgba(14, 165, 233, 0.12) 0%, transparent 60%); }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+        .hero-badge { display: inline-block; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; color: var(--secondary); margin-bottom: 28px; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero h1 .highlight { color: var(--primary); }
+        .hero p { font-size: 1.2rem; color: var(--muted); max-width: 550px; margin: 0 auto 36px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 36px; border-radius: 10px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: rgba(14, 165, 233, 0.1); }
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header .label { color: var(--primary); font-size: 0.85rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 14px; }
+        .section-header p { color: var(--muted); max-width: 500px; margin: 0 auto; }
+        /* Cards */
+        .card { background: var(--card); border-radius: 16px; padding: 28px 24px; border: 1px solid rgba(14, 165, 233, 0.1); transition: all 0.3s; }
+        .card:hover { transform: translateY(-4px); border-color: rgba(14, 165, 233, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .skill-item { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; border: 1px solid rgba(14, 165, 233, 0.1); transition: all 0.3s; }
+        .skill-item:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .skill-icon { font-size: 2.2rem; margin-bottom: 10px; }
+        .skill-item h4 { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+        .skill-item p { color: var(--muted); font-size: 0.85rem; }
+        /* Timeline */
+        .timeline { max-width: 700px; margin: 0 auto; }
+        .timeline-item { position: relative; padding-left: 32px; margin-bottom: 32px; }
+        .timeline-item::before { content: ''; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+        .timeline-item::after { content: ''; position: absolute; left: 4px; top: 20px; bottom: -40px; width: 2px; background: rgba(14, 165, 233, 0.2); }
+        .timeline-item:last-child::after { display: none; }
+        .timeline-item h3 { font-size: 1.15rem; margin-bottom: 4px; }
+        .timeline-item .company { color: var(--primary); font-weight: 500; font-size: 0.9rem; }
+        .timeline-item .date { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+        .timeline-item p { color: var(--muted); font-size: 0.93rem; }
+        /* Projects */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .project-card { background: var(--card); border-radius: 16px; padding: 28px; border: 1px solid rgba(14, 165, 233, 0.1); }
+        .project-card:hover { border-color: var(--primary); transform: translateY(-6px); }
+        .project-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--text); }
+        .project-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+        .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; }
+        /* Certs */
+        .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .cert-card { background: var(--card); border-radius: 12px; padding: 24px; border: 1px solid rgba(34, 197, 94, 0.2); }
+        .cert-icon { font-size: 2rem; margin-bottom: 12px; }
+        .cert-card h4 { font-size: 1rem; margin-bottom: 4px; }
+        .cert-card p { color: var(--muted); font-size: 0.85rem; }
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .contact-card { background: var(--card); border-radius: 12px; padding: 28px 24px; text-align: center; }
+        .contact-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .contact-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .contact-card h4 { color: var(--text); font-size: 0.95rem; margin-bottom: 4px; }
+        .contact-card p { color: var(--muted); font-size: 0.88rem; }
+        /* Footer */
+        footer { background: rgba(30, 41, 59, 0.6); padding: 40px 0 30px; border-top: 1px solid rgba(14, 165, 233, 0.1); }
+        footer .container { text-align: center; }
+        footer p { color: var(--muted); font-size: 0.9rem; }
+        @media(max-width: 768px) { .hero h1 { font-size: 2.2rem; } .section-header h2 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="logo">Heman Shrestha</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <span class="hero-badge">&#10004; Available to work full time - No hour restrictions</span>
+            <h1>Hi, I'm <span class="highlight">Heman Shrestha</span></h1>
+            <p>Confident IT graduate with strong attention to detail, problem-solving skills, and a passion for support, networking, and cloud technologies. Based in Sydney, NSW.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#experience" class="btn btn-outline">View Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <p class="label">Skills</p>
+                <h2>Technical Expertise</h2>
+                <p>Specialized in IT support, cloud technologies, and infrastructure management</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">&#9742;</div>
+                    <h4>IT Helpdesk Support</h4>
+                    <p>Ticketing systems, user account management, remote & on-site troubleshooting</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#9729;</div>
+                    <h4>Windows Server</h4>
+                    <p>Active Directory, DNS, DHCP, Group Policy, User Management</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#128187;</div>
+                    <h4>Microsoft Azure</h4>
+                    <p>Virtualization, Active Directory, Resource Management</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#127926;</div>
+                    <h4>Networking</h4>
+                    <p>Routing, Network Design, Cabling, VPN, Wireshark Analysis</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#128231;</div>
+                    <h4>Office 365</h4>
+                    <p>Exchange Mail, Teams, Skype for Business, OneDrive</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#128241;</div>
+                    <h4>Hardware</h4>
+                    <p>Computer Hardware, OS Installation, Assembly & Troubleshooting</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#128421;</div>
+                    <h4>Virtualization</h4>
+                    <p>VMware, Virtual Machine Management</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">&#128190;</div>
+                    <h4>Database</h4>
+                    <p>MS SQL Server, TSQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <p class="label">Experience</p>
+                <h2>Professional Journey</h2>
+                <p>Hands-on IT support experience across multiple organizations</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>IT Helpdesk Support</h3>
+                    <p class="company">Willows Institute | Adelaide, SA</p>
+                    <p class="date">2023 - 2024</p>
+                    <p>Responded to Level 1 issues using ticketing systems. Managed employee accounts through Active Directory. Worked with trainers on Learning Management System (LMS). Escalated unresolved tickets to next level support. Installed and configured software and computers through SCCM. Assigned appropriate file/folder permissions.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>IT Helpdesk Support</h3>
+                    <p class="company">AID Properties Pty Ltd | Sydney, NSW</p>
+                    <p class="date">2022 - 2023</p>
+                    <p>Diagnosed and troubleshooted technical issues remotely and on-site. Worked with clients in person and over the phone. Troubleshooted system and network problems. Provided training and guidance to end-users. Managed user accounts and authentication issues. Maintained accurate documentation of client systems. Assisted in planning and implementation of projects and changes.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Customer Service</h3>
+                    <p class="company">Retail & Hospitality</p>
+                    <p class="date">2018 - 2022</p>
+                    <p>Provided friendly and efficient customer service. Resolved customer queries and complaints effectively via phone or in person. Helped customers choose and locate products. Worked under supervision of multiple managers. Communicated issues within team effectively. Demonstrated strong attention to detail and quality control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <p class="label">Certifications</p>
+                <h2>Certifications & Qualifications</h2>
+                <p>Industry-recognized certifications demonstrating technical expertise</p>
+            </div>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">&#128196;</div>
+                    <h4>Azure Fundamentals AZ-900</h4>
+                    <p>Microsoft Certified - Azure Fundamentals</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">&#128196;</div>
+                    <h4>CompTIA A+ 220-1001</h4>
+                    <p>Cert Prep: Networking & Hardware</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">&#128196;</div>
+                    <h4>MS-900</h4>
+                    <p>In Progress - Microsoft 365 Fundamentals</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">&#128196;</div>
+                    <h4>CCNA 200-300</h4>
+                    <p>In Progress - Cisco Certified Network Associate</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">&#128196;</div>
+                    <h4>ITIL v4 Foundation</h4>
+                    <p>In Progress - Axelos Certified</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">&#128218;</div>
+                    <h4>Bachelor of Information Technology</h4>
+                    <p>Federation University | 2017 - 2020</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <p class="label">Projects</p>
+                <h2>Academic & Technical Projects</h2>
+                <p>Hands-on technical projects showcasing practical skills</p>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Computer Network Analysis</h3>
+                    <p>Captured and analyzed network packets using Wireshark Protocol Analyzer. Studied TCP, HTTP, DNS, and SMTP protocols. Submitted detailed technical report on network traffic patterns and protocol behaviors.</p>
+                    <div class="project-tags">
+                        <span class="tag">Wireshark</span>
+                        <span class="tag">Networking</span>
+                        <span class="tag">TCP/IP</span>
+                        <span class="tag">Protocol Analysis</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Active Directory Management</h3>
+                    <p>Implemented user account management systems through Windows Active Directory. Managed group policies and user permissions. Configured DNS and DHCP services for enterprise network environments.</p>
+                    <div class="project-tags">
+                        <span class="tag">Active Directory</span>
+                        <span class="tag">Windows Server</span>
+                        <span class="tag">Group Policy</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>IT Support System Implementation</h3>
+                    <p>Designed and implemented ticketing system for IT support. Integrated user account management with existing infrastructure. Streamlined issue resolution workflows and documentation processes.</p>
+                    <div class="project-tags">
+                        <span class="tag">Ticketing Systems</span>
+                        <span class="tag">Process Improvement</span>
+                        <span class="tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="label">Contact</p>
+                <h2>Get In Touch</h2>
+                <p>Ready for Production Support L1 or IT Helpdesk roles</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon">&#128172;</div>
+                    <h4>Email</h4>
+                    <p>Shresthaheman12@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">&#128222;</div>
+                    <h4>Phone</h4>
+                    <p>0450 909 968</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">&#128205;</div>
+                    <h4>Location</h4>
+                    <p>Sydney, NSW, Australia</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">&#128173;</div>
+                    <h4>LinkedIn</h4>
+                    <p>linkedin.com/in/hemanshrestha</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Heman Shrestha | All Rights Reserved | Sydney, NSW</p>
+            <p>Open to Production Support L1, IT Helpdesk, and Cloud Technology roles</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(15, 23, 42, 0.98)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
